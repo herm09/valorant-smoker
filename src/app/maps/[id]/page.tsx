@@ -1,8 +1,27 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { maps } from "../../../data/maps";
 import { agents } from "../../../data/agents";
 import MapTabs from "../../../components/map-tabs";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    const map = maps.find((m) => m.id === id);
+    if (!map) return {};
+
+    const description = `Best Valorant team compositions and smoke lineups for ${map.name}.`;
+    return {
+        title:       `${map.name} – compositions & smokes`,
+        description,
+        alternates:  { canonical: `/maps/${map.id}` },
+        openGraph:   { title: `${map.name} | Valorant Team Builder`, description, url: `/maps/${map.id}` },
+    };
+}
 
 export default async function MapPage({
     params,
