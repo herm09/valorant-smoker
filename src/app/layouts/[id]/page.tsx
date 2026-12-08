@@ -7,6 +7,7 @@ import { prisma } from "../../../lib/db";
 import { maps } from "../../../data/maps";
 import { SMOKE_STYLES } from "../../../lib/smoke-styles";
 import { parseStoredSmokes } from "../../../lib/smoke-json";
+import { getAuthorHandle } from "../../../lib/author-handle";
 
 export default async function LayoutPage({
     params,
@@ -18,7 +19,7 @@ export default async function LayoutPage({
 
     const layout = await prisma.smokeLayout.findUnique({
         where:   { id },
-        include: { user: { select: { email: true } } },
+        include: { user: { select: { username: true } } },
     });
 
     if (!layout) notFound();
@@ -34,7 +35,7 @@ export default async function LayoutPage({
     if (!map) notFound();
 
     const smokes = parseStoredSmokes(layout.smokes);
-    const authorHandle = layout.user.email.split("@")[0];
+    const authorHandle = getAuthorHandle(layout.user.username);
     const backHref = isOwner ? "/smoke-layouts" : "/community";
     const backLabel = isOwner ? "My Layouts" : "Community";
 

@@ -56,8 +56,11 @@ export async function updatePassword(formData: FormData): Promise<void> {
     const user = await prisma.user.findUnique({ where: { id: userId } });
     if (!user) redirect("/login");
 
-    const valid = await bcrypt.compare(currentPassword, user.password);
-    if (!valid) redirect("/profile?error=wrong_password");
+    // Un compte créé via Google n'a pas encore de mot de passe : il peut en définir un directement.
+    if (user.password) {
+        const valid = await bcrypt.compare(currentPassword, user.password);
+        if (!valid) redirect("/profile?error=wrong_password");
+    }
 
     const hashed = await bcrypt.hash(newPassword, 12);
     await prisma.user.update({ where: { id: userId }, data: { password: hashed } });

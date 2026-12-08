@@ -3,11 +3,12 @@ import { prisma } from "../../lib/db";
 import { maps } from "../../data/maps";
 import SmokeLayoutCard from "../../components/smoke-layout-card";
 import { parseStoredSmokes } from "../../lib/smoke-json";
+import { getAuthorHandle } from "../../lib/author-handle";
 
 export default async function CommunityPage() {
     const layouts = await prisma.smokeLayout.findMany({
         where:   { isPublic: true },
-        include: { user: { select: { email: true, username: true } } },
+        include: { user: { select: { username: true } } },
         orderBy: { createdAt: "desc" },
     });
 
@@ -40,7 +41,7 @@ export default async function CommunityPage() {
                                 mapName={map?.name ?? layout.mapId}
                                 mapImage={map?.image ?? ""}
                                 smokeCount={smokeCount}
-                                authorHandle={layout.user.username ?? layout.user.email.split("@")[0]}
+                                authorHandle={getAuthorHandle(layout.user.username)}
                                 createdAt={layout.createdAt}
                             />
                         );
