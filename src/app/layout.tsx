@@ -7,6 +7,7 @@ import { ThemeProvider } from "../components/theme-provider";
 import SessionProvider from "../components/session-provider";
 import ThemeToggle from "../components/theme-toggle";
 import AuthNav from "../components/auth-nav";
+import SiteFooter from "../components/site-footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -89,6 +90,8 @@ export default async function RootLayout({
             </header>
 
             {children}
+
+            <SiteFooter />
 
           </SessionProvider>
         </ThemeProvider>
