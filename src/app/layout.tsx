@@ -50,10 +50,11 @@ export const metadata: Metadata = {
 };
 
 const NAV_LINKS = [
-  { href: "/",               label: "Maps"         },
+  { href: "/#maps",          label: "Maps"         },
   { href: "/compositions",   label: "Compositions" },
   { href: "/smoke-layouts",  label: "My Layouts"   },
   { href: "/community",      label: "Community"    },
+  { href: "/faq",            label: "FAQ"          },
 ];
 
 export default async function RootLayout({

@@ -21,10 +21,12 @@ Main features:
 - Generate a balanced ${TEAM_SIZE}-agent team composition for a map (at least ${MIN_CONTROLLERS} Controller, at most ${MAX_DUELISTS} Duelists), or build one manually.
 - Visualize smoke lineups for attack and defense directly on the map.
 - Save compositions and smoke layouts with a free account, and share smoke layouts with the community.
+- Coming soon: flashes, molotovs, recon and Sentinel setups, to plan all of a team's utility, not only smokes.
 
 ## Main pages
-- [Home](${SITE_URL}/): list of maps, features and FAQ
+- [Home](${SITE_URL}/): what the site does, features, maps and upcoming features
 - [Community smoke layouts](${SITE_URL}/community): smoke layouts shared by players
+- [FAQ](${SITE_URL}/faq): frequently asked questions (generator, smokes, accounts, upcoming features)
 
 ## Maps
 ${mapLines}

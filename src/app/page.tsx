@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { maps } from "../data/maps";
-import HomeAbout from "../components/home-about";
+import HomeFeatures from "../components/home-features";
+import HomeRoadmap from "../components/home-roadmap";
 import JsonLd from "../components/json-ld";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
 
@@ -37,16 +38,19 @@ export default function Home() {
           Valorant{" "}
           <span className="text-brand-400">Smoker</span>
         </h1>
-        <p className="max-w-lg text-gray-400 light:text-gray-600">
-          Build optimal team compositions, visualize smoke lineups, and share
-          strategies with your team.
+        <p className="max-w-xl text-lg text-gray-300 light:text-gray-700">
+          Plan your Valorant strats before the match: build the right team
+          composition for each map and place your smokes on the minimap.
+        </p>
+        <p className="max-w-xl text-sm text-gray-500">
+          Free, no account needed to start. Flashes, molotovs and recon are coming next.
         </p>
         <div className="mt-2 flex items-center gap-3 text-sm font-medium">
           <Link
-            href="/compositions"
+            href="#maps"
             className="rounded-lg bg-brand-600 px-4 py-2 text-white transition-colors hover:bg-brand-500"
           >
-            My Compositions
+            Choose a map
           </Link>
           <Link
             href="/community"
@@ -57,8 +61,10 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeFeatures />
+
       {/* Maps grid */}
-      <section className="mx-auto w-full max-w-7xl px-6 py-10">
+      <section id="maps" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 py-10">
         <h2 className="mb-5 text-sm font-semibold uppercase tracking-widest text-gray-500">
           Maps
         </h2>
@@ -88,7 +94,7 @@ export default function Home() {
         </div>
       </section>
 
-      <HomeAbout />
+      <HomeRoadmap />
       <JsonLd data={STRUCTURED_DATA} />
 
     </main>

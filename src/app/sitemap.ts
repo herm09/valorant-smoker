@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const staticPages: MetadataRoute.Sitemap = [
         { url: SITE_URL,                 changeFrequency: "weekly", priority: 1   },
         { url: `${SITE_URL}/community`,  changeFrequency: "daily",  priority: 0.8 },
+        { url: `${SITE_URL}/faq`,        changeFrequency: "monthly", priority: 0.6 },
     ];
 
     const mapPages: MetadataRoute.Sitemap = maps.map((map) => ({
