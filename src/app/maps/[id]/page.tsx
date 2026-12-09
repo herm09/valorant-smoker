@@ -4,6 +4,9 @@ import Link from "next/link";
 import { maps } from "../../../data/maps";
 import { agents } from "../../../data/agents";
 import MapTabs from "../../../components/map-tabs";
+import MapAbout from "../../../components/map-about";
+import JsonLd from "../../../components/json-ld";
+import { SITE_URL } from "../../../config/site";
 
 export async function generateMetadata({
     params,
@@ -45,6 +48,17 @@ export default async function MapPage({
                 <h1 className="text-2xl font-bold text-white light:text-gray-900">{map.name}</h1>
             </div>
             <MapTabs agents={agents} map={map} />
+            <MapAbout map={map} agents={agents} />
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Maps", item: SITE_URL },
+                        { "@type": "ListItem", position: 2, name: map.name, item: `${SITE_URL}/maps/${map.id}` },
+                    ],
+                }}
+            />
         </main>
     );
 }

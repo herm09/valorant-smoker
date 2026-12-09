@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#030712"/>
+    </linearGradient>
+    <radialGradient id="smoke" cx="220" cy="190" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cffafe"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </radialGradient>
+    <clipPath id="ground"><rect x="0" y="0" width="512" height="372"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#22d3ee" stroke-width="12" opacity="0.3"/>
+  <g stroke="#22d3ee" stroke-width="16" stroke-linecap="round">
+    <path d="M256 48 V104"/><path d="M48 256 H104"/><path d="M408 256 H464"/><path d="M256 408 V464"/>
+  </g>
+  <g fill="url(#smoke)" clip-path="url(#ground)">
+    <g>
+      <circle cx="256" cy="300" r="120"/>
+      <circle cx="138" cy="330" r="56"/><circle cx="154" cy="274" r="56"/><circle cx="197" cy="233" r="56"/><circle cx="256" cy="218" r="56"/><circle cx="315" cy="233" r="56"/><circle cx="358" cy="274" r="56"/><circle cx="374" cy="330" r="56"/>
+      <rect x="138" y="300" width="236" height="72"/>
+    </g>
+  </g>
+</svg>

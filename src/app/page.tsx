@@ -1,6 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { maps } from "../data/maps";
+import HomeAbout from "../components/home-about";
+import JsonLd from "../components/json-ld";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION },
+    {
+      "@type": "WebApplication",
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      applicationCategory: "GameApplication",
+      operatingSystem: "Any",
+      image: `${SITE_URL}/icon-512.png`,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    },
+  ],
+};
 
 export default function Home() {
   return (
@@ -62,6 +87,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <HomeAbout />
+      <JsonLd data={STRUCTURED_DATA} />
 
     </main>
   );
