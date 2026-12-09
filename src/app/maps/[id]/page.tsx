@@ -22,7 +22,7 @@ export async function generateMetadata({
         title:       `${map.name} – compositions & smokes`,
         description,
         alternates:  { canonical: `/maps/${map.id}` },
-        openGraph:   { title: `${map.name} | Valorant Team Builder`, description, url: `/maps/${map.id}` },
+        openGraph:   { title: `${map.name} | Valorant Smoker`, description, url: `/maps/${map.id}` },
     };
 }
 

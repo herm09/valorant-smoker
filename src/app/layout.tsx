@@ -91,8 +91,8 @@ export default async function RootLayout({
                   <span className="text-lg font-black tracking-tight text-white light:text-gray-900">
                     VALORANT
                   </span>
-                  <span className="rounded bg-cyan-500 px-1.5 py-0.5 text-xs font-bold text-black">
-                    TB
+                  <span className="rounded bg-brand-500 px-1.5 py-0.5 text-xs font-bold text-white">
+                    SMOKER
                   </span>
                 </Link>
 

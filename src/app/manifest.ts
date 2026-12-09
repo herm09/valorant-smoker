@@ -4,7 +4,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "../config/site";
 export default function manifest(): MetadataRoute.Manifest {
     return {
         name:             SITE_NAME,
-        short_name:       "Team Builder",
+        short_name:       "Smoker",
         description:      SITE_DESCRIPTION,
         start_url:        "/",
         display:          "standalone",
