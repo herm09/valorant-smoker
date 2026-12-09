@@ -4,10 +4,10 @@ import Link from "next/link";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../lib/auth";
 import { ThemeProvider } from "../components/theme-provider";
+import SiteFooter from "../components/site-footer";
 import SessionProvider from "../components/session-provider";
 import ThemeToggle from "../components/theme-toggle";
 import AuthNav from "../components/auth-nav";
-import SiteFooter from "../components/site-footer";
 import "./globals.css";
 
 const geistSans = Geist({
