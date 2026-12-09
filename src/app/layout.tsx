@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: "/",
   },
+  verification: {
+    // Balise de vérification Google Search Console
+    google: "yaYnpr9DuAZCtE3BOXhTXWHpCV76KV_2FCTlGcqBoPE",
+  },
   twitter: {
     card: "summary",
     title: SITE_NAME,
