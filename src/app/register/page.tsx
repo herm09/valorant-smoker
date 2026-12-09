@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { registerAction } from "../../lib/actions/auth";
+import GoogleSignInButton from "../../components/google-sign-in-button";
 
 export default function RegisterPage() {
     const [error, setError]            = useState<string | null>(null);
@@ -51,6 +52,14 @@ export default function RegisterPage() {
                         {isPending ? "Creating account…" : "Create account"}
                     </button>
                 </form>
+
+                <div className="my-6 flex items-center gap-3 text-xs text-gray-500">
+                    <span className="h-px flex-1 bg-gray-700 light:bg-gray-200" />
+                    or
+                    <span className="h-px flex-1 bg-gray-700 light:bg-gray-200" />
+                </div>
+
+                <GoogleSignInButton />
 
                 <p className="mt-6 text-center text-sm text-gray-500">
                     Already have an account?{" "}

@@ -31,9 +31,10 @@ export default async function ProfilePage({
 
     const user = await prisma.user.findUnique({
         where:  { id: session.user.id },
-        select: { email: true, username: true },
+        select: { email: true, username: true, password: true },
     });
     if (!user) redirect("/login");
+    const hasPassword = user.password !== null;
 
     const params  = await searchParams;
     const updated = params.updated ?? null;
@@ -112,16 +113,22 @@ export default async function ProfilePage({
                 <div className={cardClass}>
                     <h2 className="mb-4 text-sm font-semibold text-white light:text-gray-900">Password</h2>
                     <form action={updatePassword} className="flex flex-col gap-3">
-                        <div>
-                            <label className={labelClass} htmlFor="currentPassword">Current password</label>
-                            <input
-                                id="currentPassword"
-                                name="currentPassword"
-                                type="password"
-                                autoComplete="current-password"
-                                className={inputClass}
-                            />
-                        </div>
+                        {hasPassword ? (
+                            <div>
+                                <label className={labelClass} htmlFor="currentPassword">Current password</label>
+                                <input
+                                    id="currentPassword"
+                                    name="currentPassword"
+                                    type="password"
+                                    autoComplete="current-password"
+                                    className={inputClass}
+                                />
+                            </div>
+                        ) : (
+                            <p className="text-xs text-gray-500">
+                                You signed up with Google. You can set a password to also sign in with your email.
+                            </p>
+                        )}
                         <div>
                             <label className={labelClass} htmlFor="newPassword">New password</label>
                             <input
