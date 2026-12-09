@@ -31,7 +31,7 @@ export default function MapTabs({ agents, map }: Props) {
             className={[
               "flex items-center gap-2 px-5 py-3.5 text-sm font-semibold transition-colors",
               active === tab.id
-                ? "border-b-2 border-cyan-400 text-white light:text-gray-900"
+                ? "border-b-2 border-brand-400 text-white light:text-gray-900"
                 : "border-b-2 border-transparent text-gray-500 hover:text-gray-300 light:text-gray-400 light:hover:text-gray-700",
             ].join(" ")}
           >

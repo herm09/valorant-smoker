@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
     title:       "Politique de confidentialité",
-    description: "Quelles données Valorant Team Builder collecte, pourquoi, et comment les supprimer.",
+    description: "Quelles données Valorant Smoker collecte, pourquoi, et comment les supprimer.",
     alternates:  { canonical: "/privacy" },
 };
 
@@ -18,9 +18,9 @@ const ulClass = "list-disc space-y-1 pl-6";
 
 function Contact() {
     if (CONTACT_EMAIL) {
-        return <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan-400 underline">{CONTACT_EMAIL}</a>;
+        return <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-400 underline">{CONTACT_EMAIL}</a>;
     }
-    return <a href={ISSUES_URL} className="text-cyan-400 underline">la page GitHub du projet</a>;
+    return <a href={ISSUES_URL} className="text-brand-400 underline">la page GitHub du projet</a>;
 }
 
 export default function PrivacyPage() {
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             <p className="mt-1 text-xs text-gray-500">Dernière mise à jour : {LAST_UPDATED}</p>
 
             <p className="mt-6">
-                Valorant Team Builder est un projet personnel et étudiant, non affilié à Riot Games.
+                Valorant Smoker est un projet personnel et étudiant, non affilié à Riot Games.
                 Cette page explique quelles données le site collecte et ce qu&apos;il en fait.
             </p>
 
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
             </p>
 
             <p className="mt-10">
-                <Link href="/" className="text-cyan-400 underline">← Retour à l&apos;accueil</Link>
+                <Link href="/" className="text-brand-400 underline">← Retour à l&apos;accueil</Link>
             </p>
         </main>
     );

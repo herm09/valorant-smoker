@@ -36,7 +36,7 @@ export default async function SmokeLayoutsPage() {
                     </p>
                     <Link
                         href="/"
-                        className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500"
+                        className="mt-4 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500"
                     >
                         Browse Maps
                     </Link>

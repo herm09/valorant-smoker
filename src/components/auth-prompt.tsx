@@ -24,7 +24,7 @@ export default function AuthPrompt({ message }: Props) {
                 </Link>
                 <Link
                     href="/register"
-                    className="flex-1 rounded-lg bg-cyan-600 px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-cyan-500"
+                    className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-brand-500"
                 >
                     Create account
                 </Link>

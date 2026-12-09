@@ -35,7 +35,7 @@ export default function Home() {
       <section className="flex flex-col items-center justify-center gap-3 border-b border-gray-800 bg-gray-900/50 px-6 py-16 text-center light:border-gray-200 light:bg-gray-50/50">
         <h1 className="text-5xl font-black tracking-tight text-white light:text-gray-900">
           Valorant{" "}
-          <span className="text-cyan-400">Team Builder</span>
+          <span className="text-brand-400">Smoker</span>
         </h1>
         <p className="max-w-lg text-gray-400 light:text-gray-600">
           Build optimal team compositions, visualize smoke lineups, and share
@@ -44,7 +44,7 @@ export default function Home() {
         <div className="mt-2 flex items-center gap-3 text-sm font-medium">
           <Link
             href="/compositions"
-            className="rounded-lg bg-cyan-600 px-4 py-2 text-white transition-colors hover:bg-cyan-500"
+            className="rounded-lg bg-brand-600 px-4 py-2 text-white transition-colors hover:bg-brand-500"
           >
             My Compositions
           </Link>
@@ -68,7 +68,7 @@ export default function Home() {
             <Link
               key={map.id}
               href={`/maps/${map.id}`}
-              className="group relative overflow-hidden rounded-lg border border-gray-800 transition-all hover:border-cyan-500 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] light:border-gray-200 light:hover:border-cyan-400"
+              className="group relative overflow-hidden rounded-lg border border-gray-800 transition-all hover:border-brand-500 hover:shadow-[0_0_12px_rgba(230,57,70,0.3)] light:border-gray-200 light:hover:border-brand-400"
             >
               <div className="relative aspect-video w-full bg-gray-900 light:bg-gray-100">
                 <Image

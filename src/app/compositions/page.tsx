@@ -28,7 +28,7 @@ export default async function CompositionsPage() {
             {compositions.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-24 text-center">
                     <p className="text-gray-400 light:text-gray-500">No compositions saved yet.</p>
-                    <Link href="/" className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500">
+                    <Link href="/" className="mt-4 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500">
                         Browse Maps
                     </Link>
                 </div>

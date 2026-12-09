@@ -31,7 +31,7 @@ export default async function CommunityPage() {
                     <p className="mt-2 text-sm text-gray-600 light:text-gray-400">
                         Save a smoke layout and check &quot;Make public&quot; to share it here.
                     </p>
-                    <Link href="/" className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500">
+                    <Link href="/" className="mt-4 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500">
                         Browse Maps
                     </Link>
                 </div>

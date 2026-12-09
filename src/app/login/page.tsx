@@ -48,7 +48,7 @@ export default function LoginPage() {
                         <label htmlFor="email" className="text-sm font-medium text-gray-300 light:text-gray-700">Email</label>
                         <input
                             id="email" name="email" type="email" required autoComplete="email"
-                            className="rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
+                            className="rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-brand-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
                         />
                     </div>
 
@@ -56,7 +56,7 @@ export default function LoginPage() {
                         <label htmlFor="password" className="text-sm font-medium text-gray-300 light:text-gray-700">Password</label>
                         <input
                             id="password" name="password" type="password" required autoComplete="current-password"
-                            className="rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
+                            className="rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-brand-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
                         />
                     </div>
 
@@ -64,7 +64,7 @@ export default function LoginPage() {
 
                     <button
                         type="submit" disabled={isPending}
-                        className="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isPending ? "Signing in…" : "Sign in"}
                     </button>
@@ -80,7 +80,7 @@ export default function LoginPage() {
 
                 <p className="mt-6 text-center text-sm text-gray-500">
                     No account?{" "}
-                    <Link href="/register" className="text-cyan-400 hover:text-cyan-300">Register</Link>
+                    <Link href="/register" className="text-brand-400 hover:text-brand-300">Register</Link>
                 </p>
             </div>
         </main>

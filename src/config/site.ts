@@ -11,7 +11,7 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 
-export const SITE_NAME = "Valorant Team Builder";
+export const SITE_NAME = "Valorant Smoker";
 
 export const SITE_DESCRIPTION =
     "Build Valorant team compositions for every map, visualize smoke lineups and share your strategies with the community.";

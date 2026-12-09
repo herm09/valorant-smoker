@@ -41,10 +41,10 @@ export default async function ProfilePage({
     const error   = params.error   ?? null;
 
     const inputClass =
-        "w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400";
+        "w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400";
     const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-widest text-gray-500 light:text-gray-400";
     const cardClass  = "rounded-xl border border-gray-800 bg-gray-900/60 p-6 light:border-gray-200 light:bg-white";
-    const btnClass   = "mt-4 w-full rounded-lg bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-500";
+    const btnClass   = "mt-4 w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-500";
 
     return (
         <main className="min-h-screen p-8">

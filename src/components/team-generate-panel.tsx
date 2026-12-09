@@ -29,7 +29,7 @@ export default function TeamGeneratePanel({ agents, map, mainAgent, onPickMain, 
                         className={[
                             "flex flex-col items-center gap-1 rounded-lg p-1.5 transition-all",
                             mainAgent?.id === agent.id
-                                ? "bg-violet-700/40 ring-1 ring-violet-400"
+                                ? "bg-brand-900/40 ring-1 ring-brand-400"
                                 : "bg-gray-900 hover:bg-gray-800 light:bg-gray-50 light:hover:bg-gray-100",
                         ].join(" ")}
                     >
@@ -75,7 +75,7 @@ export default function TeamGeneratePanel({ agents, map, mainAgent, onPickMain, 
                     type="button"
                     onClick={onGenerate}
                     disabled={!mainAgent}
-                    className="ml-auto shrink-0 rounded-lg bg-violet-600 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="ml-auto shrink-0 rounded-lg bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Generate team →
                 </button>

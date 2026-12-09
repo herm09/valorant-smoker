@@ -28,7 +28,7 @@ export default function MyLayoutCard({
                 <span
                     className={`absolute right-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                         isPublic
-                            ? "bg-cyan-900/70 text-cyan-300"
+                            ? "bg-brand-900/70 text-brand-300"
                             : "bg-gray-900/70 text-gray-400"
                     }`}
                 >

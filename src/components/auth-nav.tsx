@@ -36,7 +36,7 @@ export default function AuthNav({ userEmail }: Props) {
             </Link>
             <Link
                 href="/register"
-                className="rounded-lg bg-cyan-600 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-cyan-500"
+                className="rounded-lg bg-brand-600 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-brand-500"
             >
                 Register
             </Link>

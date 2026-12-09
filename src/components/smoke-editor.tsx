@@ -166,14 +166,14 @@ export default function SmokeEditor({ map }: { map: ValorantMap }) {
                             onKeyDown={(e) => { if (e.key === "Enter") confirmSmoke(); if (e.key === "Escape") setPending(null); }}
                             placeholder="Label (ex: A Main)"
                             maxLength={30}
-                            className="w-full rounded-lg border border-gray-600 bg-gray-800 px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none light:border-gray-300 light:bg-gray-50 light:text-gray-900 light:placeholder-gray-400"
+                            className="w-full rounded-lg border border-gray-600 bg-gray-800 px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:border-brand-400 focus:outline-none light:border-gray-300 light:bg-gray-50 light:text-gray-900 light:placeholder-gray-400"
                         />
                         <div className="mt-2 flex gap-2">
                             <button type="button" onClick={() => setFormTeam("attacker")} className={["flex-1 rounded-lg py-1 text-xs font-semibold transition-colors", formTeam === "attacker" ? "bg-green-600 text-white" : "bg-gray-700 text-gray-400 hover:bg-gray-600 light:bg-gray-100 light:text-gray-600 light:hover:bg-gray-200"].join(" ")}>Attacker</button>
                             <button type="button" onClick={() => setFormTeam("defender")} className={["flex-1 rounded-lg py-1 text-xs font-semibold transition-colors", formTeam === "defender" ? "bg-red-600 text-white" : "bg-gray-700 text-gray-400 hover:bg-gray-600 light:bg-gray-100 light:text-gray-600 light:hover:bg-gray-200"].join(" ")}>Defender</button>
                         </div>
                         <div className="mt-2 flex gap-2">
-                            <button type="button" onClick={confirmSmoke} className="flex-1 rounded-lg bg-cyan-600 py-1 text-xs font-semibold text-white hover:bg-cyan-500">Add</button>
+                            <button type="button" onClick={confirmSmoke} className="flex-1 rounded-lg bg-brand-600 py-1 text-xs font-semibold text-white hover:bg-brand-500">Add</button>
                             <button type="button" onClick={() => setPending(null)} className="flex-1 rounded-lg bg-gray-700 py-1 text-xs font-semibold text-gray-300 hover:bg-gray-600 light:bg-gray-100 light:text-gray-700 light:hover:bg-gray-200">Cancel</button>
                         </div>
                     </div>
@@ -209,10 +209,10 @@ export default function SmokeEditor({ map }: { map: ValorantMap }) {
                                 onChange={(e) => { setLayoutName(e.target.value); setSavedOk(false); }}
                                 placeholder="Layout name…"
                                 maxLength={60}
-                                className="min-w-0 flex-1 rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-cyan-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
+                                className="min-w-0 flex-1 rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-brand-400 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900 light:placeholder-gray-400"
                             />
                             <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-gray-400 select-none light:text-gray-600">
-                                <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} className="h-4 w-4 rounded accent-cyan-500" />
+                                <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} className="h-4 w-4 rounded accent-brand-500" />
                                 Make public
                             </label>
                         </div>
@@ -221,7 +221,7 @@ export default function SmokeEditor({ map }: { map: ValorantMap }) {
                                 type="button"
                                 onClick={handleSave}
                                 disabled={smokes.length === 0 || !layoutName.trim() || isPending}
-                                className="shrink-0 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="shrink-0 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPending ? "Saving…" : "Save layout"}
                             </button>

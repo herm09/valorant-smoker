@@ -20,7 +20,7 @@ const FEATURES = [
 
 const FAQ = [
     {
-        q: "What is Valorant Team Builder?",
+        q: "What is Valorant Smoker?",
         a: "A free web tool to build Valorant team compositions and plan smoke lineups for every map in the competitive pool.",
     },
     {
@@ -53,7 +53,7 @@ export default function HomeAbout() {
                 Covers {maps.length} maps and {agents.length} agents:{" "}
                 {maps.map((map, i) => (
                     <span key={map.id}>
-                        <Link href={`/maps/${map.id}`} className="text-cyan-400 hover:underline">
+                        <Link href={`/maps/${map.id}`} className="text-brand-400 hover:underline">
                             {map.name} compositions
                         </Link>
                         {i < maps.length - 1 ? ", " : "."}
