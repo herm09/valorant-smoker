@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     google: "yaYnpr9DuAZCtE3BOXhTXWHpCV76KV_2FCTlGcqBoPE",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
@@ -86,6 +86,8 @@ export default async function RootLayout({
 
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2 shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- petit SVG statique */}
+                  <img src="/logo.svg" alt="" width={28} height={28} className="rounded-md" />
                   <span className="text-lg font-black tracking-tight text-white light:text-gray-900">
                     VALORANT
                   </span>
