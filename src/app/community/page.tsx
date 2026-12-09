@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "../../lib/db";
 import { maps } from "../../data/maps";
 import SmokeLayoutCard from "../../components/smoke-layout-card";
 import { parseStoredSmokes } from "../../lib/smoke-json";
+
+export const metadata: Metadata = {
+    title:       "Community smoke layouts",
+    description: "Browse Valorant smoke layouts shared by the community, map by map.",
+    alternates:  { canonical: "/community" },
+};
 
 export default async function CommunityPage() {
     const layouts = await prisma.smokeLayout.findMany({

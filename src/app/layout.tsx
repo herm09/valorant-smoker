@@ -7,6 +7,8 @@ import { ThemeProvider } from "../components/theme-provider";
 import SessionProvider from "../components/session-provider";
 import ThemeToggle from "../components/theme-toggle";
 import AuthNav from "../components/auth-nav";
+import DevBanner from "../components/dev-banner";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "../config/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,8 +22,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Valorant Team Builder",
-  description: "Build and visualize optimal Valorant team compositions",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} – Compositions & smoke lineups`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 const NAV_LINKS = [
@@ -53,6 +73,8 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <SessionProvider>
+
+            <DevBanner />
 
             <header className="sticky top-0 z-50 border-b border-gray-800 bg-gray-950/90 backdrop-blur-sm light:border-gray-200 light:bg-white/90">
               <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3">
