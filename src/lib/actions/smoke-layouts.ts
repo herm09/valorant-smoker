@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "../auth";
 import { prisma } from "../db";
 import type { StoredSmoke } from "../../types/valorant";
+import { checkMapId, checkSmokes, cleanName } from "../validation/user-input";
 
 export async function saveSmokeLayout(data: {
     name: string;
@@ -15,17 +16,18 @@ export async function saveSmokeLayout(data: {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) throw new Error("Not authenticated");
 
+    const mapId = checkMapId(data.mapId);
     await prisma.smokeLayout.create({
         data: {
-            name:     data.name,
-            mapId:    data.mapId,
-            isPublic: data.isPublic,
-            smokes:   JSON.parse(JSON.stringify(data.smokes)),
+            name:     cleanName(data.name),
+            mapId,
+            isPublic: data.isPublic === true,
+            smokes:   checkSmokes(data.smokes).map((s) => ({ ...s })),
             userId:   session.user.id,
         },
     });
 
-    revalidatePath(`/maps/${data.mapId}`);
+    revalidatePath(`/maps/${mapId}`);
     revalidatePath("/community");
     revalidatePath("/smoke-layouts");
 }

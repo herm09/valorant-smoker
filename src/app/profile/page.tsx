@@ -18,7 +18,7 @@ const ERROR_MESSAGES: Record<string, string> = {
     email_taken:       "This email is already used by another account.",
     wrong_password:    "Current password is incorrect.",
     passwords_mismatch:"New password and confirmation do not match.",
-    password_too_short:"New password must be at least 8 characters.",
+    password_too_short:"New password must be 8 to 72 characters.",
 };
 
 export default async function ProfilePage({
