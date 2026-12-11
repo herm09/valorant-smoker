@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth/next";
 import bcrypt from "bcryptjs";
 import { authOptions } from "../auth";
 import { prisma } from "../db";
+import { isValidEmail, isValidPasswordLength } from "../validation/user-input";
 
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/;
 
@@ -33,7 +34,7 @@ export async function updateEmail(formData: FormData): Promise<void> {
     const userId = await requireUserId();
     const email  = (formData.get("email") as string | null)?.trim().toLowerCase() ?? "";
 
-    if (!email.includes("@") || email.length < 3) redirect("/profile?error=invalid_email");
+    if (!isValidEmail(email)) redirect("/profile?error=invalid_email");
 
     const taken = await prisma.user.findFirst({
         where: { email, NOT: { id: userId } },
@@ -50,7 +51,7 @@ export async function updatePassword(formData: FormData): Promise<void> {
     const newPassword     = (formData.get("newPassword")     as string | null) ?? "";
     const confirmPassword = (formData.get("confirmPassword") as string | null) ?? "";
 
-    if (newPassword.length < 8) redirect("/profile?error=password_too_short");
+    if (!isValidPasswordLength(newPassword)) redirect("/profile?error=password_too_short");
     if (newPassword !== confirmPassword) redirect("/profile?error=passwords_mismatch");
 
     const user = await prisma.user.findUnique({ where: { id: userId } });

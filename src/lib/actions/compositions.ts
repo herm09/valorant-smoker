@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../auth";
 import { prisma } from "../db";
+import { checkAgentIds, checkMapId, cleanName } from "../validation/user-input";
 
 export async function saveComposition(data: {
     name: string;
@@ -13,10 +14,17 @@ export async function saveComposition(data: {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) throw new Error("Not authenticated");
 
+    // On reconstruit l'objet champ par champ : rien d'autre que ces valeurs n'arrive en base.
+    const mapId = checkMapId(data.mapId);
     await prisma.composition.create({
-        data: { ...data, userId: session.user.id },
+        data: {
+            name:     cleanName(data.name),
+            mapId,
+            agentIds: checkAgentIds(data.agentIds),
+            userId:   session.user.id,
+        },
     });
-    revalidatePath(`/maps/${data.mapId}`);
+    revalidatePath(`/maps/${mapId}`);
     revalidatePath("/compositions");
 }
 

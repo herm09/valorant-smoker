@@ -3,16 +3,17 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "../db";
+import { isValidEmail, isValidPasswordLength } from "../validation/user-input";
 
 export async function registerAction(formData: FormData): Promise<{ error: string } | never> {
     const email = (formData.get("email") as string | null)?.trim().toLowerCase() ?? "";
     const password = (formData.get("password") as string | null) ?? "";
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isValidEmail(email)) {
         return { error: "Invalid email address" };
     }
-    if (password.length < 8) {
-        return { error: "Password must be at least 8 characters" };
+    if (!isValidPasswordLength(password)) {
+        return { error: "Password must be 8 to 72 characters" };
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
