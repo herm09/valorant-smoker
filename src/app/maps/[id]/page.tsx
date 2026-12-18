@@ -7,6 +7,8 @@ import MapTabs from "../../../components/map-tabs";
 import MapAbout from "../../../components/map-about";
 import JsonLd from "../../../components/json-ld";
 import { SITE_URL } from "../../../config/site";
+import { pageMetadata } from "../../../lib/seo/page-metadata";
+import { mapPageDescription, mapPageTitle } from "../../../lib/seo/map-seo";
 
 export async function generateMetadata({
     params,
@@ -17,13 +19,11 @@ export async function generateMetadata({
     const map = maps.find((m) => m.id === id);
     if (!map) return {};
 
-    const description = `Best Valorant team compositions and smoke lineups for ${map.name}.`;
-    return {
-        title:       `${map.name} – compositions & smokes`,
-        description,
-        alternates:  { canonical: `/maps/${map.id}` },
-        openGraph:   { title: `${map.name} | Valorant Smoker`, description, url: `/maps/${map.id}` },
-    };
+    return pageMetadata({
+        title:       mapPageTitle(map),
+        description: mapPageDescription(map, agents),
+        path:        `/maps/${map.id}`,
+    });
 }
 
 export default async function MapPage({
@@ -45,7 +45,10 @@ export default async function MapPage({
                 >
                     ← Maps
                 </Link>
-                <h1 className="text-2xl font-bold text-white light:text-gray-900">{map.name}</h1>
+                <h1 className="text-2xl font-bold text-white light:text-gray-900">
+                    {map.name}{" "}
+                    <span className="text-base font-normal text-gray-500">team comp &amp; smoke spots</span>
+                </h1>
             </div>
             <MapTabs agents={agents} map={map} />
             <MapAbout map={map} agents={agents} />

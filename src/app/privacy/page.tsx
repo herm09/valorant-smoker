@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../../lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title:       "Politique de confidentialité",
     description: "Quelles données Valorant Smoker collecte, pourquoi, et comment les supprimer.",
-    alternates:  { canonical: "/privacy" },
-};
+    path:        "/privacy",
+});
 
 const LAST_UPDATED = "9 décembre 2026";
 const ISSUES_URL   = "https://github.com/herm09/valorant-smoker/issues";
