@@ -32,6 +32,8 @@ export interface ValorantMap {
     image: string;
     smokes: SmokeSpot[];
     featuredAgents: string[];
+    /** Texte de présentation unique de la map (affiché sur sa page, utile au référencement). */
+    overview: string;
 }
 
 export interface TeamComposition {

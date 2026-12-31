@@ -5,12 +5,13 @@ import { maps } from "../../data/maps";
 import SmokeLayoutCard from "../../components/smoke-layout-card";
 import { parseStoredSmokes } from "../../lib/smoke-json";
 import { getAuthorHandle } from "../../lib/author-handle";
+import { pageMetadata } from "../../lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-    title:       "Community smoke layouts",
-    description: "Browse Valorant smoke layouts shared by the community, map by map.",
-    alternates:  { canonical: "/community" },
-};
+export const metadata: Metadata = pageMetadata({
+    title:       "Community Valorant smoke layouts",
+    description: "Browse free Valorant smoke layouts shared by other players on Ascent, Bind, Haven, Lotus and every other map, then share your own setups.",
+    path:        "/community",
+});
 
 export default async function CommunityPage() {
     const layouts = await prisma.smokeLayout.findMany({
@@ -21,8 +22,13 @@ export default async function CommunityPage() {
 
     return (
         <main className="min-h-screen p-8">
-            <div className="mb-8 flex items-center justify-between">
+            <div className="mb-8">
                 <h1 className="text-4xl font-bold text-white light:text-gray-900">Community Smoke Layouts</h1>
+                <p className="mt-2 max-w-2xl text-sm text-gray-400 light:text-gray-600">
+                    Smoke setups shared by Valorant players for attack and defense, map by map.
+                    Open a layout to see where each smoke goes, then build your own in the Smoke Editor
+                    of any map and mark it as public to share it here.
+                </p>
             </div>
 
             {layouts.length === 0 ? (

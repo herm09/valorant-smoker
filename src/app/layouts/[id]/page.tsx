@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +10,36 @@ import { maps } from "../../../data/maps";
 import { SMOKE_STYLES } from "../../../lib/smoke-styles";
 import { parseStoredSmokes } from "../../../lib/smoke-json";
 import { getAuthorHandle } from "../../../lib/author-handle";
+import { pageMetadata } from "../../../lib/seo/page-metadata";
+
+// Même requête pour les métadonnées et la page : `cache` évite de la faire deux fois.
+const getLayout = cache((id: string) =>
+    prisma.smokeLayout.findUnique({
+        where:   { id },
+        include: { user: { select: { username: true } } },
+    }),
+);
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    const layout = await getLayout(id);
+    const map    = layout ? maps.find((m) => m.id === layout.mapId) : undefined;
+    if (!layout || !map) return {};
+
+    // Un layout privé n'est visible que par son auteur : on ne le fait pas indexer.
+    if (!layout.isPublic) return { title: layout.name, robots: { index: false, follow: false } };
+
+    const smokeCount = parseStoredSmokes(layout.smokes).length;
+    return pageMetadata({
+        title:       `${layout.name}, ${map.name} smoke layout`,
+        description: `Valorant smoke layout for ${map.name} shared by ${getAuthorHandle(layout.user.username)}: ${smokeCount} smoke${smokeCount !== 1 ? "s" : ""} for attack and defense, shown on the minimap.`,
+        path:        `/layouts/${layout.id}`,
+    });
+}
 
 export default async function LayoutPage({
     params,
@@ -17,10 +49,7 @@ export default async function LayoutPage({
     const { id } = await params;
     const session = await getServerSession(authOptions);
 
-    const layout = await prisma.smokeLayout.findUnique({
-        where:   { id },
-        include: { user: { select: { username: true } } },
-    });
+    const layout = await getLayout(id);
 
     if (!layout) notFound();
 

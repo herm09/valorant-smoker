@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/json-ld";
 import { FAQ } from "../../config/faq";
+import { pageMetadata } from "../../lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-    title:       "FAQ",
-    description: "Frequently asked questions about Valorant Smoker: team generator, smoke lineups, accounts and upcoming features.",
-    alternates:  { canonical: "/faq" },
-};
+export const metadata: Metadata = pageMetadata({
+    title:       "FAQ: Valorant team builder & smoke planner",
+    description: "Answers about Valorant Smoker: how the free team comp generator works, how to place and share smoke lineups, accounts and upcoming features.",
+    path:        "/faq",
+});
 
 const STRUCTURED_DATA = {
     "@context": "https://schema.org",
